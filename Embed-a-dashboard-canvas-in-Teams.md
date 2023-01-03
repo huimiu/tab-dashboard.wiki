@@ -6,7 +6,7 @@ for developers to inherit to quickly implement a widget that meets their needs w
 Below is the definition of the Widget class.
 
 ```ts
-export abstract class Widget<T> extends Component<{}, { data?: T | void }> {
+export abstract class Widget<T> extends Component<any, { data?: T | void }> {
   constructor(props: any) {
     super(props);
     this.state = {
@@ -71,13 +71,15 @@ export abstract class Widget<T> extends Component<{}, { data?: T | void }> {
 }
 ```
 
-- `constructor()`: assigns the initial `this.state`, and call the constructor of the super class `React.Component`.
-- `componentDidMount()`: This method will be invoked after the component is mounted. This method assigns a value to the `data` property of the state by calling the `getData` method which can be overridden in classes that inherit from widgets.
-- `render()`: This method will be called each time an update happens. We defined the basic layout of the widget in this method.
-- `getData()`: This method can be used to get the data needed by the widget, and the value returned by this method will be set to `this.state.data`.
-- `headerContent()`: This method is used to define what the widget header will look like. You can choose to override this method to customize a widget or not, if not, the widget will not have a header.
-- `bodyContent()`: This method is used to define what the widget body will look like. You can choose to override this method to customize a widget or not, if not, the widget will not have a body.
-- `footerContent()`: This method is used to define what the widget footer will look like. You can choose to override this method to customize a widget or not, if not, the widget will not have a footer.
+| Methods               | Function                                                                                                                                                                             | Recommend to override |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------|
+| `constructor()`       | Assigns the initial `this.state`, and call the constructor of the super class `React.Component`.                                                                                     | NO                    |
+| `componentDidMount()` | This method Will be invoked after a component is mounted, and assigns a value to the `data` property of the state by calling the `getData()` method.                                 | NO                    |
+| `render()`            | This method Will be called each time an update happens, the dashboard default layout is defined in this method.                                                                      | NO                    |
+| `getData()`           | This method can be used to get the data needed by the widget, and the value returned by this method will be set to `this.state.data`.                                                | YES                   |
+| `headerContent()`     | This method is used to define what the widget header will look like. You can choose to override this method to customize a widget or not, if not, the widget will not have a header. | YES                   |
+| `bodyContent()`       | This method is used to define what the widget body will look like. You can choose to override this method to customize a widget or not, if not, the widget will not have a body.     | YES                   |
+| `footerContent()`     | This method is used to define what the widget footer will look like. You can choose to override this method to customize a widget or not, if not, the widget will not have a footer. | YES                   |
 
 ## Customize the Widget
 Since the widget class provides some methods that can be overridden to customize the widget, you can customize the widget by overriding these methods.
@@ -127,7 +129,7 @@ export class NewsWidget extends Widget<void> {
 ![image](https://user-images.githubusercontent.com/107838226/209327297-bbcc62fd-9ec1-4a4e-88af-f408085634aa.png)
 
 
-- Override`bodyContent()`、`footerContent()` to customize the widget.
+- Just override `bodyContent()`、`footerContent()` to customize the widget.
 
 ```ts
 export class NewsWidget extends Widget<void> {
@@ -162,7 +164,8 @@ export class NewsWidget extends Widget<void> {
 ![image](https://user-images.githubusercontent.com/107838226/209326796-69fa92a6-0582-4ddb-bb1c-8383ac805433.png)
 
 
-- Override`bodyContent()` to customize the widget.
+- Just override `bodyContent()` to customize the widget.
+
 ```ts
 export class NewsWidget extends Widget<void> {
 
@@ -196,7 +199,7 @@ interface IDashboardState {
 /**
  * The dashboard class which is the base class for all dashboard components.
  */
-export class Dashboard extends Component<{}, IDashboardState> {
+export class Dashboard extends Component<any, IDashboardState> {
   private ref: React.RefObject<HTMLDivElement>;
 
   /**
@@ -383,6 +386,7 @@ export default class SampleDashboard extends Dashboard {
 
 
 - Customize the height of widgets in a row. The following code can achieve a height of 400px for the `ListWidget` and a height of 350px for the `ChartWidget`.
+
 ```ts
 import { oneColumn } from '../lib/Dashboard.styles';
 export default class SampleDashboard extends Dashboard {
